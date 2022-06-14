@@ -1,0 +1,70 @@
+### Who are we and what IPEHR is?
+
+[Bela Supernova](https://bsn.si/) is working on the IPEHR (InterPlanetary EHR) project which is held to propose an alternative way of storing the data registry. Patients’ data will be stored in Filecoin network and will be accessed directly by stakeholders in case they have proper rights. Access rights and documents’ indexes will be stored on a blockchain in a smart-contract. Every data subject will have full unalienable control over his data and manage access rights on a personal level.
+
+**The project is under active development and will gradually be supplemented.**
+
+Future key features of the IPEHR solution:
+* all data is stored in a decentralized storage;
+* data encryption;
+* self management of user’s access rights;
+* data integrity and authenticity is guaranteed by a smart contract.
+
+### What do we have?
+
+The following methods are based on a [standard specification of open EHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
+
+## Workflow example
+
+The following workflow is showing how to create, update and find EHR information using swagger
+
+Precondition: go to [Swagger](http://localhost:8080/swagger/index.html)
+
+### Create an EHR
+1. Click `POST /ehr Create EHR` method
+1. Click `Try it out`
+1. Put necessary information (e.g ...)
+1. Click `Execute`
+Result: in the response, you see a created EHR with structured data in JSON format. Also here is data (e.g fields like id, summary by id, that help you work with EHR in the future. 
+
+### Getting info on created summary EHR by subject id
+1. Click `/GET ehr`
+1. Click `Try it out`
+1. Put `subject id` from previously created EHR
+1. Click `Execute`
+Result: in the response, you see created before EHR with only requested id
+
+### Getting info on created EHR summary by id
+1. Click `/GET ehr/{ehr_id}`
+1. Click `Try it out`
+1. Put `id` from previously created EHR
+1. Click `Execute`
+Result: in the response, you see created before EHR with requested ID
+
+### Getting info on EHR status version by time
+1. Click `/GET ehr/{ehr_id}/ehr_status`
+1. Click `Try it out`
+1. Put `ID` from previously created EHR
+1. Click `Execute`
+Result: in the response, you see created before EHR status version by time
+
+### Update EHR with id
+1. Click `/PUT ehr/{ehr_id}/ehr_status`
+1. Click `Try it out`
+1. Put `ID` from previously created EHR
+1. Click `Execute`
+Result: in the response, you see updated EHR
+
+### Update EHR with id
+1. Click `/PUT ehr/{ehr_id}`
+1. Click `Try it out`
+1. Put a new ID
+1. Click `Execute`
+Result: in the response, you see updated EHR
+
+### Update EHR status
+1. Click `/PUT ehr/{ehr_id}/ehr_status`
+1. Click `Try it out`
+1. Puta new ID
+1. Click `Execute`
+Result: in the response, you see updated EHR
