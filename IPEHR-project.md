@@ -14,6 +14,15 @@ Future key features of the IPEHR solution:
 
 The following methods are based on a [standard specification of open EHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
 
+We have some milestones:
+* Development of MH-ORM and structure of storage of medical data - **we are here**
+* The functionality of encryption and saving/reading personal data from filecoin
+* Access rights management on the blockchain
+* BsnGateway. Implementation of openEHR api, integration with MH-ORM
+* Publishing public data
+* Application to manage your own medical data and access
+* Testing, documentation and deployment
+
 ## Workflow example
 
 The following workflow is showing how to create, update and find EHR information using swagger
@@ -44,27 +53,21 @@ Result: in the response, you see created before EHR with requested ID
 ### Getting info on EHR status version by time
 1. Click `/GET ehr/{ehr_id}/ehr_status`
 1. Click `Try it out`
-1. Put `ID` from previously created EHR
+1. Put `id` from previously created EHR
 1. Click `Execute`
 Result: in the response, you see created before EHR status version by time
 
-### Update EHR with id
+### Update EHR status with id
 1. Click `/PUT ehr/{ehr_id}/ehr_status`
 1. Click `Try it out`
-1. Put `ID` from previously created EHR
+1. Put `id` from previously created EHR
+1. Put a new status
 1. Click `Execute`
-Result: in the response, you see updated EHR
+Result: in the response, you see an updated EHR
 
 ### Update EHR with id
 1. Click `/PUT ehr/{ehr_id}`
 1. Click `Try it out`
 1. Put a new ID
-1. Click `Execute`
-Result: in the response, you see updated EHR
-
-### Update EHR status
-1. Click `/PUT ehr/{ehr_id}/ehr_status`
-1. Click `Try it out`
-1. Puta new ID
 1. Click `Execute`
 Result: in the response, you see updated EHR
