@@ -1,27 +1,27 @@
-### Who are we and what IPEHR is?
+### What is IPEHR?
 
-[Bela Supernova](https://bsn.si/) is working on the IPEHR (InterPlanetary EHR) project which is held to propose an alternative way of storing the data registry. Patients’ data will be stored in Filecoin network and will be accessed directly by stakeholders in case they have proper rights. Access rights and documents’ indexes will be stored on a blockchain in a smart-contract. Every data subject will have full unalienable control over his data and manage access rights on a personal level.
+The IPEHR (InterPlanetary EHR) project is held to propose an alternative way of storing medical data registry. Patients’ data will be stored in the Filecoin network and will be accessed directly by stakeholders according to their personal access rights. Access rights and documents’ indexes will be stored on a blockchain in a smart-contract. Every data subject will have full unalienable control over his data and manage access rights on a personal level.
 
 **The project is under active development and will gradually be supplemented.**
 
-Future key features of the IPEHR solution:
-* all data is stored in a decentralized storage;
+Key features of the IPEHR solution:
+* all data is stored in a provider independent decentralized storage;
 * data encryption;
 * self management of user’s access rights;
 * data integrity and authenticity is guaranteed by a smart contract.
 
-### What do we have?
-
-The following methods are based on a [standard specification of open EHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
-
-We have some milestones:
+According to the [RFP application](https://github.com/filecoin-project/devgrants/issues/418) first stage of this project is developed with 7 milestones:
 * Development of MH-ORM and structure of storage of medical data - **we are here**
-* The functionality of encryption and saving/reading personal data from filecoin
-* Access rights management on the blockchain
-* BsnGateway. Implementation of openEHR api, integration with MH-ORM
-* Publishing public data
+* The functionality of encryption and saving/reading personal data to/from Filecoin
+* Access rights management on a blockchain
+* BsnGateway. Implementation of OpenEHR API, integration with MH-ORM
+* Public data publishing features using the Chainlink network
 * Application to manage your own medical data and access
 * Testing, documentation and deployment
+
+### What do we have?
+
+The following methods are based on the [standard specification of OpenEHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
 
 ## Workflow example
 
