@@ -27,7 +27,7 @@ The following methods are based on the [standard specification of OpenEHR](https
 
 The following workflow is showing how to create, update and find EHR information using swagger
 
-Precondition: go to [Swagger](http://localhost:8080/swagger/index.html)
+Precondition: go to [Swagger](http://ipehr.org/swagger/index.html)
 
 ### Create an EHR
 1. Click `POST /ehr Create EHR` method
