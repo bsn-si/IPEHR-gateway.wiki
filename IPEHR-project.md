@@ -26,6 +26,7 @@ The following methods are based on the [standard specification of OpenEHR](https
 The following workflow is showing how to create, update and find EHR information using swagger
 
 Precondition: go to [Swagger](http://gateway.iprhr.org/swagger/index.html)
+<img width="1440" alt="Screen Shot 2022-06-16 at 22 01 37" src="https://user-images.githubusercontent.com/15906120/174154411-7052f363-684d-4796-ad4d-8864d9b0d255.png">
 
 ## Create an EHR
 
