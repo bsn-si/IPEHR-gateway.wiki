@@ -1,4 +1,4 @@
-## What is IPEHR?
+# What is IPEHR?
 
 The IPEHR (InterPlanetary EHR) project is held to propose an alternative way of storing medical data registry. Patients’ data will be stored in the Filecoin network and will be accessed directly by stakeholders according to their personal access rights. Access rights and documents’ indexes will be stored on a blockchain in a smart-contract. Every data subject will have full unalienable control over his data and manage access rights on a personal level.
 
@@ -23,7 +23,7 @@ According to the [RFP application](https://github.com/filecoin-project/devgrants
 
 The following methods are based on the [standard specification of OpenEHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
 
-## Workflow example
+# Workflow example
 
 The following workflow is showing how to create, update and find EHR information using swagger
 
