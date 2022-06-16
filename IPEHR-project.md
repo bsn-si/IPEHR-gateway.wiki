@@ -31,8 +31,7 @@ Precondition: go to [Swagger](http://gateway.iprhr.org/swagger/index.html)
 
 ## Create an EHR
 
-***
-Create an EHR
+### Create an EHR
 1. Click `POST /ehr Create EHR` method
 1. Click `Try it out`
 1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73) and Prefer `return=representation`
@@ -40,7 +39,7 @@ Create an EHR
 
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
-Create EHR with id
+### Create EHR with id
 1. Click `PUT ​/ehr​/{ehr_id} Create EHR` method
 1. Click `Try it out`
 1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73) and specify ehr_id (also UUID format)
@@ -49,9 +48,6 @@ Create EHR with id
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
 ## Get EHR with different parameters
-
-***
-
 
 ### **Getting info on created summary EHR by the subject id** - not ready
 1. Click `/GET ehr/{ehr_id}`
@@ -83,9 +79,6 @@ Result: in the response, you see created before EHR status version by time
 
 ## Update EHR
 
-***
-
-
 ### **Update EHR status with id - not ready, should check how to update Prefer**
 
 Precondition: EHR was created and ehr_id, AuthUserId are copied to a buffer
@@ -108,9 +101,7 @@ Precondition: EHR was created and ehr_id, and AuthUserId are copied to a buffer
 
 Result: in the response, you see an updated EHR
 
-## Create composition
-
-***
+## Create a composition
 
 ### Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
 
@@ -121,4 +112,3 @@ Precondition: EHR was created and ehr_id, AuthUserId, and Prefer (return=represe
 1. Click `Execute`
 
 Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
-
