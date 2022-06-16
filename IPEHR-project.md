@@ -112,3 +112,13 @@ Precondition: EHR was created and ehr_id, AuthUserId, and Prefer (return=represe
 1. Click `Execute`
 
 Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
+
+## Execute ad-hoc (non-stored) AQL query
+
+**### Execute AQL query - not ready**
+1. Click `/POST query/aql`
+1. Click `Try it out`
+1. Fill in `AuthUserId`
+1. Fill in Request with necessary information
+1. Click `Execute`
+Result: ...
