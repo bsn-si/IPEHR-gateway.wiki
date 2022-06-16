@@ -29,7 +29,7 @@ The following workflow is showing how to create, update and find EHR information
 
 Precondition: go to [Swagger](http://gateway.iprhr.org/swagger/index.html)
 
-### Create an EHR
+## Create an EHR
 
 ***
 Create an EHR
@@ -37,6 +37,7 @@ Create an EHR
 1. Click `Try it out`
 1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73) and Prefer `return=representation`
 1. Click `Execute`
+
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
 Create EHR with id
@@ -44,44 +45,48 @@ Create EHR with id
 1. Click `Try it out`
 1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73) and specify ehr_id (also UUID format)
 1. Click `Execute`
+
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
-### Get EHR with different parameters
+## Get EHR with different parameters
 
 ***
 
 
-**Getting info on created summary EHR by the subject id** - not ready
+### **Getting info on created summary EHR by the subject id** - not ready
 1. Click `/GET ehr/{ehr_id}`
 1. Click `Try it out`
 1. Put `id` from previously created EHR
 1. Click `Execute`
+
 Result: in the response, you see created before EHR with the requested ID
 
-Getting info on created EHR summary by id
+### Getting info on created EHR summary by id
 
 Precondition: EHR was created and ehr_id is copied to a buffer
 1. Click `/GET ehr`
 1. Click `Try it out`
 1. Fill in (or paste) ``ehr_id``
 1. Click `Execute`
+
 Result: in the response, you see created before EHR
 
-Getting info on EHR status version by time
+### Getting info on EHR status version by time
 
 Precondition: EHR was created and ehr_id, AuthUserId, and Prefer (return=representation) are copied to a buffer
 1. Click `/GET ehr/{ehr_id}/ehr_status`
 1. Click `Try it out`
 1. Fill in `ehr_id, AuthUserId, and Prefer` with copied information 
 1. Click `Execute`
+
 Result: in the response, you see created before EHR status version by time
 
-### Update EHR
+## Update EHR
 
 ***
 
 
-**Update EHR status with id - not ready, should check how to update Prefer**
+### **Update EHR status with id - not ready, should check how to update Prefer**
 
 Precondition: EHR was created and ehr_id, AuthUserId are copied to a buffer
 1. Click `/PUT ehr/{ehr_id}/ehr_status`
@@ -89,9 +94,10 @@ Precondition: EHR was created and ehr_id, AuthUserId are copied to a buffer
 1. Fill in `ehr_id, AuthUserId` with copied information 
 1. Put a new status to Prefer field
 1. Click `Execute`
+
 Result: in the response, you see an updated EHR
 
-Update EHR with id
+### Update EHR with id
 
 Precondition: EHR was created and ehr_id, and AuthUserId are copied to a buffer
 1. Click `/PUT ehr/{ehr_id}`
@@ -99,18 +105,20 @@ Precondition: EHR was created and ehr_id, and AuthUserId are copied to a buffer
 1. Fill in `AuthUserId` with copied information 
 1. Fill in a new ehr_id according to the UUID format
 1. Click `Execute`
+
 Result: in the response, you see an updated EHR
 
-### Create composition
+## Create composition
 
 ***
 
-Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
+### Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
 
 Precondition: EHR was created and ehr_id, AuthUserId, and Prefer (return=representation) are copied to a buffer
 1. Click `/POST /ehr/{ehr_id}/composition`
 1. Click `Try it out`
 1. Fill in `ehr_id, AuthUserId, and Prefer` with copied information 
 1. Click `Execute`
+
 Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
 
