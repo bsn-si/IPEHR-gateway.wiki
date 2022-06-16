@@ -17,13 +17,11 @@ According to the [RFP application](https://github.com/filecoin-project/devgrants
 * BsnGateway. Implementation of OpenEHR API, integration with MH-ORM
 * Public data publishing features using the Chainlink network
 * Application to manage your own medical data and access
-* Testing, documentation and deployment
-
-## What do we have?
-
-The following methods are based on the [standard specification of OpenEHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
+* Testing, documentation, and deployment
 
 # Workflow example
+
+The following methods are based on the [standard specification of OpenEHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
 
 The following workflow is showing how to create, update and find EHR information using swagger
 
