@@ -113,7 +113,7 @@ Result: in the response, you see a created composition with a lot of information
 
 ## Execute ad-hoc (non-stored) AQL query
 
-**### Execute AQL query - not ready**
+### **Execute AQL query - not ready**
 1. Click `/POST query/aql`
 1. Click `Try it out`
 1. Fill in `AuthUserId`
