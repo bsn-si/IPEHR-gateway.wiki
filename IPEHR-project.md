@@ -155,11 +155,11 @@ Result: in the response, you see an updated EHR. Now you can find EHR with a new
 
 ### Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
 
-Precondition: EHR was created and ehr_id, AuthUserId, and Prefer (return=representation) are copied to a buffer
-1. Click `/POST /ehr/{ehr_id}/composition`
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id, AuthUserId, and Prefer (return=representation) are copied to a buffer
+1. Click `/POST /ehr/{ehr_id}/composition` [Create COMPOSITION](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition)
 1. Click `Try it out`
-1. Fill in `ehr_id, AuthUserId, and Prefer` with copied information 
-1. In the request put information (body of JSON) from [this](http://jsonblob.com/989175154986991616) file 
+1. Fill in `ehr_id, `AuthUserId`, and `Prefer` with copied information 
+1. In the `Request` put information (body of JSON) from [this](http://jsonblob.com/989175154986991616) file 
 1. Click `Execute`
 
 Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
@@ -167,10 +167,10 @@ Result: in the response, you see a created composition with a lot of information
 ## Execute ad-hoc (non-stored) AQL query
 
 ### Execute AQL query
-1. Click `/POST query/aql`
+1. Click `/POST query/aql` [Execute ad-hoc (non-stored) AQL query](https://gateway.ipehr.org/swagger/index.html#/QUERY/post_query_aql)
 1. Click `Try it out`
 1. Fill in `AuthUserId`
-1. Fill in Request with AQL request
+1. Fill in `Request` with AQL request
     > {
   "q": "SELECT c/uid/value, obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude AS systolic FROM EHR e[ehr_id/value=$ehr_id] CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.health_summary.v1] CONTAINS OBSERVATION obs[openEHR-EHR-OBSERVATION.blood_pressure.v2] WHERE obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude >= $systolic_bp",
   "offset": 0,
