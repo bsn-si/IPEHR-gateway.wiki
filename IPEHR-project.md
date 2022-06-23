@@ -162,6 +162,8 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Result: in the response, you see an updated EHR. Now you can find EHR with a new version and in new version, you will see that the changed param has a new value
 
+[Watch video instruction](https://media.bsn.si/ipehr/update_ehr.mp4) 📹 
+
 ## Create a composition
 
 ### Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
