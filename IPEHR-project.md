@@ -63,6 +63,8 @@ Result: in the response, you see a created EHR with structured data in JSON form
 
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
+[Watch video instruction](https://media.bsn.si/ipehr/create_with_different_parameters.mp4) 📹 
+
 ## Get EHR with different parameters
 
 ### Getting info on created summary EHR by the subject id
@@ -112,7 +114,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Result: in the response, you see the EHR status EHR_STATUS by version id (at the example it is ::1 at the end which means requested the first version)
 
-[Watch video instruction](https://media.bsn.si/ipehr/get_by_summary_id.mp4) 📹 
+[Watch video instruction](https://media.bsn.si/ipehr/get_version_id.mp4) 📹 
 
 ## Update EHR
 
@@ -123,7 +125,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 1. Click `Try it out`
 1. Fill in `AuthUserId` with copied information 
 1. Fill in a new ehr_id according to the UUID format
-1. Fill in If-Match with version_id (e.g the current version is 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1)
+1. Fill in If-Match with current version_id (e.g the current version is 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1)
 1. Fill in Request with a body template (also can find it [here](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html#ehr_status-ehr_status-put)):
     > {
   "_type": "EHR_STATUS",
@@ -172,10 +174,12 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 1. Click `/POST /ehr/{ehr_id}/composition` [Create COMPOSITION](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition)
 1. Click `Try it out`
 1. Fill in `ehr_id, `AuthUserId`, and `Prefer` with copied information 
-1. In the `Request` put information (body of JSON) from [this](http://jsonblob.com/989175154986991616) file 
+1. In the `Request` put information (body of JSON) from [this](https://media.bsn.si/ipehr/composition.json) file 
 1. Click `Execute`
 
 Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
+
+[Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
 
 ## Execute ad-hoc (non-stored) AQL query
 
@@ -195,3 +199,5 @@ Result: in the response, you see a created composition with a lot of information
 }
 1. Click `Execute`
 Result: In the response, you see a requested information
+
+[Watch video instruction](https://media.bsn.si/ipehr/ad-hoc.mp4) 📹 
