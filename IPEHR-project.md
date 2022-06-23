@@ -63,7 +63,7 @@ Result: in the response, you see a created EHR with structured data in JSON form
 
 Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
-[Watch video instruction](https://media.bsn.si/ipehr/create_with_different_parameters.mp4) 📹 
+[Watch video instruction](https://media.bsn.si/ipehr/create_with_different_parameters.mp4) 📹 (the same as Create EHR with subject_id and subject_namespace params, but do not put subject_id and subject_namespace)
 
 ## Get EHR with different parameters
 
