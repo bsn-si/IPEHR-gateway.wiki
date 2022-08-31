@@ -40,6 +40,8 @@ P.S. For creating a UUID you can use a generator (e.g [uuidgenerator](https://ww
 1. While the request is running, the document is saved to IPFS, the indexes and meta-information about the document are written to a smart contract on the blockchain, and a deal is started to store the document in Filecoin.
 1. You will get a requestID in the response header, which can be used to get more information about the status of the request.
 1. Click `GET ​/requests​/{request_id}` [Get request by ID](https://gateway.ipehr.org/swagger/index.html#/REQUEST/get_requests__request_id_) method
+1. Fill in `AuthUserId` (from the previous request), `request_id`
+1. Click `Execute`
 1. In the response, you will get additional information about the progress of this request, including the transaction hashes in the blockchain, the file cid in IPFS, and the `dealCid` - the transaction id in Filecoin.
 1. You can take the `CID` from the EhrCreate section and check if the file is available on the IPFS network using the link [https://ipfs.io/ipfs/Qm...](ttps://ipfs.io/ipfs/Qm...). The document will be downloaded to your computer, but you will not be able to read the content because it is encrypted.
 1. You can take the `hash` of a transaction in sections such as SetEhrDocs or SetDocAccess and check the execution of the transaction using the [https://goerli.etherscan.io](https://goerli.etherscan.io) explorer.
