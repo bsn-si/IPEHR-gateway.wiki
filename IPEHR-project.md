@@ -25,6 +25,23 @@ The following methods are based on the [standard specification of OpenEHR](https
 
 The following workflow is showing how to create, update and find EHR information using swagger
 
+The basic workflow is:
+1. Create a general EHR or
+    1. with special ehr_id
+    1. with special parameters, such as subject id and id namespace
+1. Get EHR
+    1. by id
+    1. by subject id
+    1. by time
+    1. by version id
+    1. get list of transactions requests by authorized user
+1. Update EHR status
+1. Create composition
+1. Update composition by version id
+1. Execute AQL request
+1. Create group access
+1. Get group access
+
 <img width="800" alt="Screen Shot 2022-09-13 at 14 23 57" src="https://user-images.githubusercontent.com/15906120/190388645-78aa0f1e-6852-40aa-81e7-dc6af0f1ad19.png">
 
 P.S. For creating a UUID you can use a generator (e.g [uuidgenerator](https://www.uuidgenerator.net/version1))
@@ -64,7 +81,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 #### Check Filecoin document storage transaction is complete
 Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps. Wait until **FilecoinStartDeal** status change from 'Pending' to 'Success' (usually takes about 24 hours)
 1. Copy the **dealId**
-1. Go to [filfox.info/en/deal](https://filfox.info/en/deal/) and paste to the search your dealId
+1. Go to [filfox.info](https://filfox.info/en/deal/) and paste to the search your dealId
 
 **Result**: in progress
 
@@ -119,7 +136,7 @@ Precondition: [Create EHR with subject_id and subject_namespace](https://github.
 [Watch video instruction](https://media.bsn.si/ipehr/get_ehr_by_subject_id.mp4) 📹 
 
 ### Get info on created EHR summary by id
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id is copied to a buffer
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id** is copied to a buffer
 1. Choose [Get EHR summary by summary id](https://gateway.ipehr.org/swagger/index.html#/EHR/get_ehr__ehr_id_) method
 1. Click **Try it out**
 1. Fill in (or paste) **ehr_id ** field
@@ -130,39 +147,38 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 [Watch video instruction](https://media.bsn.si/ipehr/get_by_summary_id.mp4) 📹 
 
 ### Get info on EHR status version by time
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id, AuthUserId,  Prefer, and time_created(return=representation) are copied to a buffer
-1. Click `/GET ehr/{ehr_id}/ehr_status` [Get EHR_STATUS version by time](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status)
-1. Click `Try it out`
-1. Fill in `ehr_id`, `AuthUserId`, `Prefer`, and `time_created` (or any other time between creation EHR and current time in format "2022-06-22T13:26:39.042+00:00") with copied information 
-1. Click `Execute`
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** are copied to a buffer
+1. Choose [Get EHR_STATUS version by time](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status) method
+1. Click **Try it out**
+1. Fill in **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** (or any other time between creation EHR and current time in format "2022-06-22T13:26:39.042+00:00") with copied information 
+1. Click **Execute**
 
-Result: in the response, you see the EHR status version by time
+**Result**: in the response, you see the EHR status version by exact time
 
 [Watch video instruction](https://media.bsn.si/ipehr/get_version_by_time.mp4) 📹 
 
 ### Getting info on EHR_STATUS by version id
 
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id, AuthUserId, version_id (look at "ehr_status" -> "value") are copied to a buffer
-1. Click `GET /ehr/{ehr_id}/ehr_status/{version_uid}` [Get EHR_STATUS by version id](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status__version_uid_)
-1. Click `Try it out`
-1. Fill in `ehr_id`, `AuthUserId`, `version_id` (e.g 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1 where ::1 is version of EHR) with copied information 
-1. Click `Execute`
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and make sure that **ehr_id**, **AuthUserId**, **version_id** (look at "ehr_status" -> "value") are copied to a buffer
+1. Choose [Get EHR_STATUS by version id](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status__version_uid_) method
+1. Click **Try it out**
+1. Fill in **ehr_id**, **AuthUserId**, **version_id** (e.g 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1 where ::1 is version of EHR) with copied information 
+1. Click **Execute**
 
-Result: in the response, you see the EHR status EHR_STATUS by version id (at the example it is ::1 at the end which means requested the first version)
+**Result**: in the response, you see the EHR status EHR_STATUS by version id (in the example it is ::1 at the end which means requested the first version)
 
 [Watch video instruction](https://media.bsn.si/ipehr/get_version_id.mp4) 📹 
 
-## Update EHR
+## How to update EHR
 
 ### Update EHR status
-
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id, AuthUserId are copied to a buffer 
-1. Click `/PUT /ehr/{ehr_id}/ehr_status` [Update EHR_STATUS](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/put_ehr__ehr_id__ehr_status)
-1. Click `Try it out`
-1. Fill in `AuthUserId` with copied information 
-1. Fill in a new ehr_id according to the UUID format
-1. Fill in If-Match with current version_id (e.g the current version is 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1)
-1. Fill in Request with a body template (also can find it [here](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html#ehr_status-ehr_status-put)):
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId** are copied to a buffer 
+1. Choose [Update EHR_STATUS](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/put_ehr__ehr_id__ehr_status) method
+1. Click **Try it out**
+1. Fill in **AuthUserId** with copied information 
+1. Fill in a new **ehr_id** according to the UUID format
+1. Fill in **If-Match** with **current version_id** (e.g the current version is 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1)
+1. Fill in **Request** with a body template (also can find it [here](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html#ehr_status-ehr_status-put)):
     > {
   "_type": "EHR_STATUS",
   "archetype_node_id": "openEHR-EHR-EHR_STATUS.generic.v1",
@@ -196,34 +212,34 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 }
     
 1. In the body change data (e.g. "is_queryable": false instead of "is_queryable": true)
-1. Click `Execute`
+1. Click **Execute**
 
-Result: in the response, you see an updated EHR. Now you can find EHR with a new version and in new version, you will see that the changed param has a new value
+**Result**: in the response, you see an updated EHR. Now you can find EHR with a new version and in new version, you will see that the changed param has a new value
 
 [Watch video instruction](https://media.bsn.si/ipehr/update_ehr.mp4) 📹 
 
-## Create a composition
+## How to create a composition
 
-### Creates the first version of a new COMPOSITION in the EHR identified by ehr_id
+### Create the first version of a new COMPOSITION in the EHR identified by ehr_id
 
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and ehr_id, AuthUserId, and Prefer (return=representation) are copied to a buffer
-1. Click `/POST /ehr/{ehr_id}/composition` [Create COMPOSITION](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition)
-1. Click `Try it out`
-1. Fill in `ehr_id, `AuthUserId`, and `Prefer` with copied information 
-1. In the `Request` put information (body of JSON) from [this](https://media.bsn.si/ipehr/composition.json) file 
-1. Click `Execute`
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer
+1. Choose [Create COMPOSITION](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition) method
+1. Click **Try it out**
+1. Fill in **ehr_id**, **AuthUserId**, and **Prefer** with copied information 
+1. In the **Request** put information (body of JSON) from [this](https://media.bsn.si/ipehr/composition.json) file 
+1. Click **Execute**
 
-Result: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
+**Result**: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
 
 [Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
 
 ## Execute ad-hoc (non-stored) AQL query
 
 ### Execute AQL query
-1. Click `/POST query/aql` [Execute ad-hoc (non-stored) AQL query](https://gateway.ipehr.org/swagger/index.html#/QUERY/post_query_aql)
-1. Click `Try it out`
-1. Fill in `AuthUserId`
-1. Fill in `Request` with AQL request
+1. Choose [Execute ad-hoc (non-stored) AQL query](https://gateway.ipehr.org/swagger/index.html#/QUERY/post_query_aql) method
+1. Click **Try it out**
+1. Fill in **AuthUserId**
+1. Fill in **Request** with AQL request
     > {
   "q": "SELECT c/uid/value, obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude AS systolic FROM EHR e[ehr_id/value=$ehr_id] CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.health_summary.v1] CONTAINS OBSERVATION obs[openEHR-EHR-OBSERVATION.blood_pressure.v2] WHERE obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude >= $systolic_bp",
   "offset": 0,
@@ -233,7 +249,7 @@ Result: in the response, you see a created composition with a lot of information
     "systolic_bp": 140
   }
 }
-1. Click `Execute`
+1. Click **Execute**
 Result: In the response, you see a requested information
 
 [Watch video instruction](https://media.bsn.si/ipehr/ad-hoc.mp4) 📹 
