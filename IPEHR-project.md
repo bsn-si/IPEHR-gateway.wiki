@@ -35,25 +35,38 @@ P.S. For creating a UUID you can use a generator (e.g [uuidgenerator](https://ww
 ### Create an EHR
 1. Click `POST /ehr` [Create EHR](https://gateway.ipehr.org/swagger/index.html#/EHR/post_ehr) method
 1. Click `Try it out`
-1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), EhrSystemId (any system name) and Prefer `return=representation`
+1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), EhrSystemId (any system name or UUID) and Prefer `return=representation`
 1. Click `Execute`
-1. While the request is running, the document is saved to IPFS, the indexes and meta-information about the document are written to a smart contract on the blockchain, and a deal is started to store the document in Filecoin.
-1. You will get a requestID in the response header, which can be used to get more information about the status of the request.
+Result: While the request is running, the document is saved to IPFS, the indexes and meta-information about the document are written to a smart contract on the blockchain, and a deal is started to store the document in Filecoin.
+You will get a `requestid` in the response header, which can be used to get more information about the status of the request.
+[Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
+
+### Get created EHR by ID
+Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) steps
 1. Click `GET ​/requests​/{request_id}` [Get request by ID](https://gateway.ipehr.org/swagger/index.html#/REQUEST/get_requests__request_id_) method
 1. Fill in `AuthUserId` (from the previous request), `request_id`
 1. Click `Execute`
-1. In the response, you will get additional information about the progress of this request, including the transaction hashes in the blockchain, the file cid in IPFS, and the `dealCid` - the transaction id in Filecoin.
-1. You can take the `CID` from the EhrCreate section and check if the file is available on the IPFS network using the link [https://ipfs.io/ipfs/Qm...](ttps://ipfs.io/ipfs/Qm...). The document will be downloaded to your computer, but you will not be able to read the content because it is encrypted.
-1. You can take the `hash` of a transaction in sections such as SetEhrDocs or SetDocAccess and check the execution of the transaction using the [https://goerli.etherscan.io](https://goerli.etherscan.io) explorer.
-1. Once the Filecoin document storage transaction is complete (usually takes about 24 hours) you can see the `dealId` that you can use to check in [https://filfox.info/en/deal/dealID](https://filfox.info/en/deal/dealID)
-
-Result: in the response, you see a created EHR with structured data in JSON format.  
-Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)  
-
-
-
-
+Result: In the response, you will get additional information about the progress of this request, including the transaction hashes in the blockchain, the file cid in IPFS, and the `dealCid` - the transaction id in Filecoin.
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
+
+### Check if the file is available on the IPFS network
+Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps
+1. Copy the `CID` value from the EhrCreate section 
+1. Check if the file is available on the IPFS network using the link [ipfs.io/ipfs/XXX](https://ipfs.io/ipfs/) where XXX it is your `CID` value. 
+Result: The document will be downloaded to your computer, but you will not be able to read the content because it is encrypted.
+[Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
+
+### Check if the execution of the transaction is available on the goerli.etherscan.io
+Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps
+1. Copy the `hash` of a transaction in sections such as SetEhrDocs or SetDocAccess
+1. Check the execution of the transaction using the [goerli.etherscan.io](https://goerli.etherscan.io) explorer.
+Result: You see the execution of the transaction
+[Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
+
+### Check Filecoin document storage transaction is complete (**IN PROGRESS**)
+Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps. Wait until 'FilecoinStartDeal' status change from 'Pending' to 'Success' (usually takes about 24 hours)
+1. Copy the `dealId` 
+1. Go to [filfox.info/en/deal/dealID](https://filfox.info/en/deal/) and paste to the search dealId` 
 
 ### Create EHR with subject_id and subject_namespace params
 1. Click `PUT ​/ehr​/{ehr_id}` [Create EHR](https://gateway.ipehr.org/swagger/index.html#/EHR/post_ehr) method
@@ -71,10 +84,10 @@ Result: in the response, you see a created EHR with structured data in JSON form
 ### Create EHR with id
 1. Click `PUT /ehr​/{ehr_id}` [Create EHR with id](https://gateway.ipehr.org/swagger/index.html#/EHR/put_ehr__ehr_id_) method
 1. Click `Try it out`
-1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), `Prefer` (return=representation) and specify `ehr_id` (also UUID format)
+1. Fill in `AuthUserId` (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), 'EhrSystemId' (any system name or UUID), `Prefer` (return=representation), ehr_id (UUID as a user specified EHR identifier)
 1. Click `Execute`
 
-Result: in the response, you see a created EHR with structured data in JSON format. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
+Result: in the response, you see a created EHR with structured data in JSON format and exact ehr_id. Also in the response, you see other important information (e.g fields like ehr_id, ehr_status, ehr_access, time_created that help you to work with EHR in the future requests)
 
 [Watch video instruction](https://media.bsn.si/ipehr/create_with_different_parameters.mp4) 📹 (the same as Create EHR with subject_id and subject_namespace params, but do not put subject_id and subject_namespace)
 
