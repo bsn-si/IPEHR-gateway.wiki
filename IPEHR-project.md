@@ -213,6 +213,17 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 [Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
 
+### Get composition by version id
+
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer and [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#update-composition-by-version-id)
+1. Choose [Get composition by version id](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/get_ehr__ehr_id__composition__version_uid_) method and  click **Try it out**
+1. Fill in **ehr_id**, **AuthUserId**, **versioned_object_uid**, **EhrSystemId** with copied information 
+Click **Execute** 
+
+**Result**: in the response, you see composition by version id
+
+[Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
+
 ### Update composition by version id
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer and [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#update-composition-by-version-id)
@@ -220,7 +231,17 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 1. Fill in **ehr_id**, **AuthUserId**, **versioned_object_uid**, **EhrSystemId**, **If-Match** and **Prefer** with copied information 
 1. In the **Request** change information and click **Execute** 
 
-**Result**: in the response, you see a updated composition
+**Result**: in the response, you see an updated composition
+
+[Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
+### Delete composition by version id
+
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer and [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#update-composition-by-version-id)
+1. Choose [Delete composition by version id](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/delete_ehr__ehr_id__composition__preceding_version_uid_) method and  click **Try it out**
+1. Fill in **ehr_id**, **AuthUserId**, **preceding_version_uid**, **EhrSystemId** with copied information 
+1. Click **Execute** 
+
+**Result**: composition by version id is deleted. You can additionally check it by trying to [Get composition by id](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-composition-by-version-id)
 
 [Watch video instruction](https://media.bsn.si/ipehr/create_composition.mp4) 📹 
 
