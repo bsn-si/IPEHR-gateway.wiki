@@ -155,9 +155,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 [Watch video instruction](https://media.bsn.si/ipehr/get_version_id.mp4) 📹 
 
-## How to update EHR
-
-### Update EHR status
+## How to update EHR status
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId** are copied to a buffer 
 1. Choose [Update EHR_STATUS](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/put_ehr__ehr_id__ehr_status) method and click **Try it out**
 1. Fill in **AuthUserId** with copied information 
