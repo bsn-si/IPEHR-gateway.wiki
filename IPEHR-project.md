@@ -61,7 +61,7 @@ You will get a **requestid** in the **response header**, which can be used to ge
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
 
 #### Check if the file is available on the IPFS network
-Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps
+Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps
 1. Copy the **CID** value from the **EhrCreate** section 
 1. Check if the file is available on the IPFS network using the link [ipfs.io/ipfs/XXX](https://ipfs.io/ipfs/) where **XXX** is your **CID** value
 
@@ -70,7 +70,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
 
 #### Check if the execution of the transaction is available on the goerli.etherscan.io
-Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps
+Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps
 1. Copy the **hash** of a transaction in sections such as **SetEhrDocs** or **SetDocAccess**
 1. Check the execution of the transaction using the [goerli.etherscan.io](https://goerli.etherscan.io) explorer
 
@@ -79,7 +79,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
 
 #### Check Filecoin document storage transaction is complete
-Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#get-created-ehr-by-id) steps. Wait until **FilecoinStartDeal** status change from 'Pending' to 'Success' (usually takes about 24 hours)
+Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps. Wait until **FilecoinStartDeal** status change from 'Pending' to 'Success' (usually takes about 24 hours)
 1. Copy the **dealId**
 1. Go to [filfox.info](https://filfox.info/en/deal/) and paste to the search your dealId
 
@@ -113,7 +113,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 ## How to get EHR with different parameters
 
 ### Get created EHR by ID
-Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) steps and copy **AuthUserId** and **requestid**
+Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) steps and copy **AuthUserId** and **requestid**
 1. Choose [Get request by ID](https://gateway.ipehr.org/swagger/index.html#/REQUEST/get_requests__request_id_) method
 1. Paste **AuthUserId** and **request_id** values
 1. Click **Execute**
@@ -124,7 +124,7 @@ Precondition: Execute [Create an EHR](https://github.com/bsn-si/IPEHR-gateway/wi
 
 ### Get info on created summary EHR by the subject id
 
-Precondition: [Create EHR with subject_id and subject_namespace](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-ehr-with-subject_id-and-subject_name-params). Copy params subject_id and subject_namespace to a buffer
+Precondition: [Create EHR with subject_id and subject_namespace](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-ehr-with-subject_id-and-subject_name-params). Copy params subject_id and subject_namespace to a buffer
 
 1. Choose [Get EHR summary by subject id](https://gateway.ipehr.org/swagger/index.html#/EHR/get_ehr) method
 1. Click **Try it out**
@@ -147,7 +147,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 [Watch video instruction](https://media.bsn.si/ipehr/get_by_summary_id.mp4) 📹 
 
 ### Get info on EHR status version by time
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** are copied to a buffer
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** are copied to a buffer
 1. Choose [Get EHR_STATUS version by time](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status) method
 1. Click **Try it out**
 1. Fill in **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** (or any other time between creation EHR and current time in format "2022-06-22T13:26:39.042+00:00") with copied information 
@@ -159,7 +159,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 ### Getting info on EHR_STATUS by version id
 
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and make sure that **ehr_id**, **AuthUserId**, **version_id** (look at "ehr_status" -> "value") are copied to a buffer
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and make sure that **ehr_id**, **AuthUserId**, **version_id** (look at "ehr_status" -> "value") are copied to a buffer
 1. Choose [Get EHR_STATUS by version id](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status__version_uid_) method
 1. Click **Try it out**
 1. Fill in **ehr_id**, **AuthUserId**, **version_id** (e.g 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1 where ::1 is version of EHR) with copied information 
@@ -172,7 +172,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 ## How to update EHR
 
 ### Update EHR status
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId** are copied to a buffer 
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and **ehr_id**, **AuthUserId** are copied to a buffer 
 1. Choose [Update EHR_STATUS](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/put_ehr__ehr_id__ehr_status) method
 1. Click **Try it out**
 1. Fill in **AuthUserId** with copied information 
@@ -222,7 +222,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 ### Create the first version of a new COMPOSITION in the EHR identified by ehr_id
 
-Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer
+Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-an-ehr-1) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer
 1. Choose [Create COMPOSITION](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition) method
 1. Click **Try it out**
 1. Fill in **ehr_id**, **AuthUserId**, and **Prefer** with copied information 
