@@ -58,6 +58,8 @@ You will get a **requestid** in the **response header**, which can be used to ge
 
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
 
+***
+
 #### Check if the file is available on the IPFS network
 Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps
 1. Copy the **CID** value from the **EhrCreate** section 
@@ -84,6 +86,8 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 **Result**: in progress
 
 [Watch video instruction](https://media.bsn.si/ipehr/Create_basic_EHR.mp4) 📹 
+
+***
 
 ### Create EHR with EHR_ID
 1. Choose [Create EHR with id](https://gateway.ipehr.org/swagger/index.html#/EHR/put_ehr__ehr_id_) method and click **Try it out**
