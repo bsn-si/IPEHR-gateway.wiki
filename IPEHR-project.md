@@ -42,13 +42,13 @@ You will get a **requestid** in the **response header**, which can be used to ge
 [Watch video instruction](https://media.bsn.si/ipehr/v2/create_general_ehr.mp4) 📹 
 
 #### Check if the file is available on the IPFS network
-Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps
+Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-request-id) steps
 1. Copy the **CID** value from the **EhrCreate** section 
 1. Check if the file is available on the IPFS network using the link [ipfs.io/ipfs/XXX](https://ipfs.io/ipfs/) where **XXX** is your **CID** value
 
 **Result**: The document will be downloaded to your computer, but you will not be able to read the content because it is encrypted
 
-[Watch video instruction](https://media.bsn.si/ipehr/v2/сheck_ipfs_file.mp4) 📹 
+[Watch video instruction](https://media.bsn.si/ipehr/v2/check_ipfs_file.mp4) 📹 
 
 #### Check if the execution of the transaction is available on the goerli.etherscan.io
 Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps
@@ -62,9 +62,9 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 #### Check Filecoin document storage transaction is complete
 Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and [Get created EHR by ID](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) steps. Wait until **FilecoinStartDeal** status change from 'Pending' to 'Success' (usually takes about 24 hours)
 1. Copy the **dealId**
-1. Go to [filfox.info](https://filfox.info/en/deal/) and paste to the search your dealId
+1. Go to [filfox.info/en/deal/XXX](https://filfox.info/en/deal/) and paste to the search your dealId instead of XXX
 
-**Result**: in progress
+**Result**: You see file and data stored on filecoin
 
 [Watch video instruction](https://media.bsn.si/ipehr/v2/check_filecoin.mp4) 📹 
 
