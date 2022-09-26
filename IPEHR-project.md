@@ -23,9 +23,7 @@ According to the [RFP application](https://github.com/filecoin-project/devgrants
 
 The following methods are based on the [standard specification of OpenEHR](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html)
 
-The following workflow is showing how to create, update and find EHR information using swagger
-
-<img width="800" src="https://user-images.githubusercontent.com/15906120/192111696-078ad1cb-bc6b-4fa2-9767-84b9fd804ea4.jpg">
+<img width="800" src="https://user-images.githubusercontent.com/15906120/192385584-0d50ac5b-ae3c-40f2-bce5-8a0ab3a8da1f.png">
 
 P.S. For creating a UUID you can use a generator (e.g [uuidgenerator](https://www.uuidgenerator.net/version1))
 
@@ -103,7 +101,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 
 Precondition: [Create EHR with subject_id and subject_namespace](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-ehr-with-different-parameters-such-as-subject-id-and-id-namespace). Copy params subject_id and subject_namespace to a buffer
 
-1. Choose [Get EHR summary by subject id](https://gateway.ipehr.org/swagger/index.html#/EHR/get_ehr) method and click **Try it out**
+1. Choose [Get EHR summary by subject id](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) method and click **Try it out**
 1. Paste **subject_id**, **subject_namespace** and **AuthUserId** from previously created EHR and click **Execute**
 
 **Result**: in the response, you see created before EHR with the requested **subject_id** and **subject_namespace**. Here you can find exact EHR without ehr_id
@@ -217,7 +215,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 **Result**: in the response, you see an updated composition
 
-[Watch video instruction](https://media.bsn.si/ipehr/v2/update_cimposition.mp4) 📹 
+[Watch video instruction](https://media.bsn.si/ipehr/v2/update_composition.mp4) 📹 
 
 ### Delete composition by version id
 
