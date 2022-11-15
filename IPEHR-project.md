@@ -289,7 +289,7 @@ Result: In the response, you see a requested information
 
 ### How to set and get access to the document
 
-##How to get access to a document
+## How to get access to a document
 Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#hou-to-login-under-the-user) under registered user
 1. Choose [Get a document access list](https://gateway.ipehr.org/swagger/index.html#/ACCESS/get_access_document_) method and click **Try it out**
 1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID), and click **Execute**
@@ -298,7 +298,7 @@ Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [
 
 [Watch video instruction](https://media.bsn.si/ipehr/v2/get_document.mp4) 📹 
 
-##How to set user access to the document
+## How to set user access to the document
 Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#hou-to-login-under-the-user) under registered user
 1. Choose [Set user access to the document](https://gateway.ipehr.org/swagger/index.html#/ACCESS/post_access_document) method and click **Try it out**
 1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID). In Request fill in the access level (e.g owner, admin, read, noAccess), cid (paste from created ehr) and userID (user that you want to set access, then click **Execute**
