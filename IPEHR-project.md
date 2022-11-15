@@ -12,11 +12,11 @@ Key features of the IPEHR solution:
 
 According to the [RFP application](https://github.com/filecoin-project/devgrants/issues/418) the first stage of this project is developed with 7 milestones:
 * Development of MH-ORM and structure of storage of medical data
-* The functionality of encryption and saving/reading personal data to/from Filecoin  - **we are here**
-* Access rights management on a blockchain
+* The functionality of encryption and saving/reading personal data to/from Filecoin 
+* Access rights management on a blockchain 
 * BsnGateway. Implementation of OpenEHR API, integration with MH-ORM
 * Public data publishing features using the Chainlink network
-* Application to manage your own medical data and access
+* Application to manage your own medical data and access 
 * Testing, documentation, and deployment
 
 # Workflow example
@@ -27,15 +27,54 @@ The following methods are based on the [standard specification of OpenEHR](https
 
 P.S. For creating a UUID you can use a generator (e.g [uuidgenerator](https://www.uuidgenerator.net/version1))
 
+## Hou to create and work with a user
+`Disclaimer: you have to register a user and must log in under your credentials before doing any actions. We recommend saving all essential information such as userID, tokens, EhrSystem, and the other data in a separate file for easy access to copy-paste it`
+
+### How to register a user
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html)
+1. Choose [Register user](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_register) method and click **Try it out**
+1. Fill in **EhrSystemId** (any system name or UUID format). In **Request** form put your userID (e.g user1), password and click **Execute**
+
+**Result**: you see that the user is successfully created. You can use your userID and password to log in
+
+[Watch video instruction](https://media.bsn.si/ipehr/v2/register_user.mp4) 📹 
+
+### Hou to login under the user
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [register](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#how-to-register-a-user) under registered user OR use exciting user
+1. Choose [Login user](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) method and click **Try it out**
+1. Fill in **AuthUserId** (userID that you got before), **EhrSystemId** (that you put when register). In **Request** form put your userID and password that you registered before and click **Execute**
+
+**Result**: you've got access and a refresh token which can be used instead password for future actions
+
+[Watch video instruction](https://media.bsn.si/ipehr/v2/login.mp4) 📹 
+
+### Hou to refresh JWT token
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) under registered user
+1. Choose [Refresh JWT](https://gateway.ipehr.org/swagger/index.html#/USER/get_user_refresh_) method and click **Try it out**
+1. Fill in **AuthUserId** (it is your REFRESH token in the format "Bearer XXX" where XXX is your refresh token), **AuthUserId** (that you are logged in) and **EhrSystemId**, click **Execute**
+
+**Result**: your access and refresh tokens are updated. If you failed it means that you were logged out, try to log in again.
+
+[Watch video instruction](https://media.bsn.si/ipehr/v2/refresh_jwt.mp4) 📹 
+
+### How to logout
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) under registered user
+1. Choose [Logout User](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_logout) method and click **Try it out**
+1. Fill in **AuthUserId** (it is your ACCESS token in the format "Bearer XXX" where XXX is your access token), **AuthUserId** (that you are logged in) and **EhrSystemId**, click **Execute**
+
+**Result**: you are successfully logged out
+
+[Watch video instruction](https://media.bsn.si/ipehr/v2/logout.mp4) 📹
+
 ## How to create EHR
 
 ### Create a general EHR
-Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html)
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) under registered user
 1. Choose [Create EHR](https://gateway.ipehr.org/swagger/index.html#/EHR/post_ehr) method and click **Try it out**
-1. Fill in **AuthUserId** (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), **EhrSystemId** (any system name or UUID) and **Prefer** (return=representation) and click **Execute**
+1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** (any system name or UUID) and **Prefer** (return=representation) and click **Execute**
 
 **Result**: While the request is running, the document is saved to IPFS, the indexes and meta-information about the document are written to a smart contract on the blockchain, and a deal is started to store the document in Filecoin.
-You will get a **requestid** in the **response header**, which can be used to get more information about the status of the request.
+You will get a **requestid** in the **response header**, which can be used to get more information about the request's status.
 
 [Watch video instruction](https://media.bsn.si/ipehr/v2/create_general_ehr.mp4) 📹 
 
@@ -68,7 +107,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 
 ### Create EHR with EHR_ID
 1. Choose [Create EHR with id](https://gateway.ipehr.org/swagger/index.html#/EHR/put_ehr__ehr_id_) method and click **Try it out**
-1. Fill in **AuthUserId** (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73), **EhrSystemId** (any system name or UUID), **Prefer** (return=representation) and **ehr_id** (UUID as a user-specified EHR identifier) and click **Execute**
+1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** (that you paste when registered the user), **Prefer** (return=representation) and **ehr_id** (UUID as a user-specified EHR identifier) and click **Execute**
 
 **Result**: in the response, you see a created EHR with structured data in JSON format and exact ehr_id that you put before
 
@@ -76,7 +115,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 
 ### Create EHR with different parameters, such as subject id and id namespace
 1. Choose [PUT Create EHR](https://gateway.ipehr.org/swagger/index.html#/EHR/post_ehr) method click **Try it out**
-1. Fill in **AuthUserId** (UUID format e.g 46f3df9f-817c-4910-825f-92d5ea595c73) and specify **ehr_id** (also UUID format)
+1. Fill in **Authorization** (your Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** (that you paste when registered the user) and specify **ehr_id** (also UUID format)
 1. Change params in the Request field:
 ** "subject" -> "external_ref" -> "id" -> "value" -> put here id (e.g num123)
 ** "subject" -> "external_ref" -> "id" -> "namespace" -> put here namespace (e.g testnamespace)
@@ -91,7 +130,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 ### Get created EHR by request id
 Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) steps and copy **AuthUserId** and **requestid**
 1. Choose [Get request by ID](https://gateway.ipehr.org/swagger/index.html#/REQUEST/get_requests__request_id_) method
-1. Paste **AuthUserId** and **request_id** values and click **Execute**
+1. Paste **AuthUserId** and **request_id** values, fill in **Authorization** (you Bearer and access token) and click **Execute**
 
 **Result**: In the response, you will get additional information about the progress of this request, including the transaction hashes in the blockchain, the file cid in IPFS, and the dealCid - the transaction id in Filecoin
 
@@ -102,7 +141,7 @@ Precondition: Execute [Create EHR](https://github.com/bsn-si/IPEHR-gateway/wiki/
 Precondition: [Create EHR with subject_id and subject_namespace](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-ehr-with-different-parameters-such-as-subject-id-and-id-namespace). Copy params subject_id and subject_namespace to a buffer
 
 1. Choose [Get EHR summary by subject id](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-created-ehr-by-id) method and click **Try it out**
-1. Paste **subject_id**, **subject_namespace** and **AuthUserId** from previously created EHR and click **Execute**
+1. Paste **subject_id**, **subject_namespace** and **Authorization** (you Bearer and access token), **AuthUserId** from previously created EHR and click **Execute**
 
 **Result**: in the response, you see created before EHR with the requested **subject_id** and **subject_namespace**. Here you can find exact EHR without ehr_id
 
@@ -111,7 +150,7 @@ Precondition: [Create EHR with subject_id and subject_namespace](https://github.
 ### Get info on created EHR summary by id
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project/_edit#create-an-ehr-1) and **ehr_id** is copied to a buffer
 1. Choose [Get EHR summary by summary id](https://gateway.ipehr.org/swagger/index.html#/EHR/get_ehr__ehr_id_) method and click **Try it out**
-1. Fill in (or paste) **ehr_id**, **AuthUserId** and **EhrSystemId** field and click **Execute**
+1. Fill in (or paste) **ehr_id**, **Authorization** (you Bearer and access token), **AuthUserId** (your userID) and **EhrSystemId** (that you paste when registered the user) field and click **Execute**
 
 **Result**: in the response, you see created before EHR which was found with **ehr_id**
 
@@ -120,7 +159,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 ### Get info on EHR status version by time
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** are copied to a buffer
 1. Choose [Get EHR_STATUS version by time](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status) method and click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **Prefer**, and **time_created** (or any other time between creation EHR and current time in format "2022-06-22T13:26:39.042+00:00") with copied information and click **Execute**
+1. Fill in **ehr_id**, **AuthUserId**, **Authorization** (you Bearer and access token), **Prefer**, and **time_created** (or any other time between creation EHR and current time in format "2022-06-22T13:26:39.042+00:00") with copied information and click **Execute**
 
 **Result**: in the response, you see the EHR status version by the exact time
 
@@ -130,7 +169,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and make sure that **ehr_id**, **AuthUserId**, **version_id** (look at "ehr_status" -> "value") are copied to a buffer
 1. Choose [Get EHR_STATUS by version id](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/get_ehr__ehr_id__ehr_status__version_uid_) method and  click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **EhrSystemId** and **version_id** (e.g 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1 where ::1 is version of EHR) with copied information and click **Execute**
+1. Fill in **ehr_id**, **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** and **version_id** (e.g 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1 where ::1 is version of EHR) with copied information and click **Execute**
 
 **Result**: in the response, you see the EHR status EHR_STATUS by version id (in the example it is ::1 at the end which means requested the first version)
 
@@ -140,7 +179,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId** are copied to a buffer 
 1. Choose [Update EHR_STATUS](https://gateway.ipehr.org/swagger/index.html#/EHR_STATUS/put_ehr__ehr_id__ehr_status) method and click **Try it out**
-1. Fill in **AuthUserId** and ** EhrSystemId** with copied information 
+1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID) and **EhrSystemId** (that you paste when registered the user) with copied information 
 1. Fill in a new **ehr_id** according to the UUID format
 1. Fill in **If-Match** with **current version_id** (e.g the current version is 8cf1779d-f050-4be3-a671-579bf277f294::openEHRSys.example.com::1)
 1. Fill in **Request** with a body template (also can find it [here](https://specifications.openehr.org/releases/ITS-REST/Release-1.0.2/ehr.html#ehr_status-ehr_status-put)):
@@ -188,7 +227,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer
 1. Choose [Create composition](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/post_ehr__ehr_id__composition) method and  click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **EhrSystemId** and **Prefer** with copied information 
+1. Fill in **ehr_id**,**Authorization** (you Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** (that you paste when registered the user) and **Prefer** with copied information 
 1. In the **Request** put information (body of JSON) from [this](https://media.bsn.si/ipehr/v2/create_composition.json) file and click **Execute**
 
 **Result**: in the response, you see a created composition with a lot of information inside (e.g archetype_node_id, composer, health_care_facility etc)
@@ -199,7 +238,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Precondition: [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-composition)
 1. Choose [Get composition by version id](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/get_ehr__ehr_id__composition__version_uid_) method and click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **versioned_object_uid**, **EhrSystemId** with copied information 
+1. Fill in **ehr_id**, **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **versioned_object_uid**, **EhrSystemId** (that you paste when registering the user) with copied information 
 Click **Execute** 
 
 **Result**: in the response, you see composition by version id
@@ -210,7 +249,7 @@ Click **Execute**
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer and [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#update-composition-by-version-id)
 1. Choose [Update composition by version id](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/put_ehr__ehr_id__composition__versioned_object_uid_) method and  click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **versioned_object_uid**, **EhrSystemId**, **If-Match** and **Prefer** with copied information 
+1. Fill in **ehr_id**, **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **versioned_object_uid**, **EhrSystemId** (that you paste when registered the user), **If-Match** and **Prefer** with copied information 
 1. In the **Request** change information and click **Execute** 
 
 **Result**: in the response, you see an updated composition
@@ -221,7 +260,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#create-a-general-ehr) and **ehr_id**, **AuthUserId**, and **Prefer** (return=representation) are copied to a buffer and [Composition is created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#update-composition-by-version-id)
 1. Choose [Delete composition by version id](https://gateway.ipehr.org/swagger/index.html#/COMPOSITION/delete_ehr__ehr_id__composition__preceding_version_uid_) method and  click **Try it out**
-1. Fill in **ehr_id**, **AuthUserId**, **preceding_version_uid**, **EhrSystemId** with copied information 
+1. Fill in **ehr_id**, **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **preceding_version_uid**, **EhrSystemId** (that you paste when registered the user) with copied information 
 1. Click **Execute** 
 
 **Result**: composition by version id is deleted. You can additionally check it by trying to [Get composition by id](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#get-composition-by-version-id)
@@ -232,7 +271,7 @@ Precondition: [EHR was created](https://github.com/bsn-si/IPEHR-gateway/wiki/IPE
 
 ### Execute AQL query
 1. Choose [Execute ad-hoc (non-stored) AQL query](https://gateway.ipehr.org/swagger/index.html#/QUERY/post_query_aql) method and click **Try it out**
-1. Fill in **AuthUserId**
+1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID)
 1. Fill in **Request** with AQL request
     > {
   "q": "SELECT c/uid/value, obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude AS systolic FROM EHR e[ehr_id/value=$ehr_id] CONTAINS COMPOSITION c[openEHR-EHR-COMPOSITION.health_summary.v1] CONTAINS OBSERVATION obs[openEHR-EHR-OBSERVATION.blood_pressure.v2] WHERE obs/data[at0001]/events[at0006]/data[at0003]/items[at0004]/value/magnitude >= $systolic_bp",
