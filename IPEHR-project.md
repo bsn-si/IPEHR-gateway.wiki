@@ -58,7 +58,7 @@ Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [
 [Watch video instruction](https://media.bsn.si/ipehr/v2/refresh_jwt.mp4) 📹 
 
 ### How to logout
-Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) under registered user
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#hou-to-login-under-the-user) under registered user
 1. Choose [Logout User](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_logout) method and click **Try it out**
 1. Fill in **AuthUserId** (it is your ACCESS token in the format "Bearer XXX" where XXX is your access token), **AuthUserId** (that you are logged in) and **EhrSystemId**, click **Execute**
 
@@ -69,7 +69,7 @@ Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [
 ## How to create EHR
 
 ### Create a general EHR
-Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://gateway.ipehr.org/swagger/index.html#/USER/post_user_login) under registered user
+Precondition: Open [swagger](https://gateway.ipehr.org/swagger/index.html) and [login](https://github.com/bsn-si/IPEHR-gateway/wiki/IPEHR-project#hou-to-login-under-the-user) under registered user
 1. Choose [Create EHR](https://gateway.ipehr.org/swagger/index.html#/EHR/post_ehr) method and click **Try it out**
 1. Fill in **Authorization** (you Bearer and access token), **AuthUserId** (your userID), **EhrSystemId** (any system name or UUID) and **Prefer** (return=representation) and click **Execute**
 
